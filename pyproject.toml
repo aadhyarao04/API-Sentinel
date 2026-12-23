@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "api-sentinel"
+version = "0.1.0"
+description = "A localhost-only API security assessment toolkit and practice lab"
+requires-python = ">=3.10"
+dependencies = [
+    "httpx>=0.27,<1",
+    "fastapi>=0.110,<1",
+    "uvicorn[standard]>=0.27,<1",
+    "PyJWT>=2.8,<3",
+    "pwdlib[argon2]>=0.2,<1"
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<9"]
+
+[project.scripts]
+apisentinel = "apisentinel.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
